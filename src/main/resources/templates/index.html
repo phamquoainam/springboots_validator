@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Sản Phẩm</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="nav-bar">
+			<a th:href="@{/}">Trang chủ (Sản phẩm)</a> <a
+				th:href="@{/admin/categories}">QL Danh mục</a> <a
+				th:href="@{/admin/users}">QL Người dùng</a> <a th:href="@{/logout}"
+				style="float: right; background: #dc3545;">Đăng xuất</a>
+		</div>
+
+    <h1>Quản lý Sản Phẩm</h1>
+
+    <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 20px;">
+        <input type="hidden" id="pId"> <div class="form-group"><label>Tên SP:</label><input type="text" id="pTitle"></div>
+        <div class="form-group"><label>Giá:</label><input type="number" id="pPrice"></div>
+        <div class="form-group"><label>Số lượng:</label><input type="number" id="pQuantity"></div>
+        <div class="form-group">
+            <label>Danh mục:</label>
+            <select id="pCategory"><option value="">Loading...</option></select>
+        </div>
+        <div class="form-group"><label>User ID:</label><input type="text" id="pUserId" value="1"></div>
+        
+        <button id="btnSave" class="btn-primary" onclick="saveProduct()">Lưu Sản Phẩm</button>
+        <button id="btnCancel" class="btn-danger" onclick="clearForm()" style="display:none">Hủy</button>
+    </div>
+
+    <div class="controls">
+        <select id="filterCategory"></select>
+        <button class="btn-info" onclick="loadProducts()">Refresh</button>
+    </div>
+
+    <table id="productTable">
+        <thead>
+            <tr><th>ID</th><th>Tên</th><th>Giá</th><th>SL</th><th>Danh mục</th><th>Hành động</th></tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+<script th:src="@{/js/product.js}"></script>
+</body>
+</html>
